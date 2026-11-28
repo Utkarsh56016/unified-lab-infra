@@ -9,8 +9,8 @@ owner approves publication. Keep raw findings private.
   assets separately from Git history.
 - [ ] Inspect author and committer names and addresses on every reachable
   commit, plus commit messages, signature identities and tag metadata. The
-  original root commit contains a personal author email. Record the owner's
-  decision on that exposure. Any rewrite requires separate approval.
+  clean destination started from a sanitized root. Recheck the final history
+  against the approved GitHub noreply identity. Keep historical history private.
 - [ ] Inspect open and closed PRs, issue discussions, reviews, inline comments,
   attachments and bot output. Inspect wiki and release text if enabled. A
   Git tree scan cannot establish what those surfaces reveal.

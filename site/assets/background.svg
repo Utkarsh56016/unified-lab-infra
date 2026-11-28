@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<defs>
+ <radialGradient id="sphere" cx="34%" cy="24%" r="76%"><stop stop-color="#9af9bd"/><stop offset=".17" stop-color="#48ce78"/><stop offset=".48" stop-color="#17964c"/><stop offset=".8" stop-color="#07572c"/><stop offset="1" stop-color="#012e1b"/></radialGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#58cf8a"/><stop offset=".25" stop-color="#127f42"/><stop offset=".52" stop-color="#064421"/><stop offset=".75" stop-color="#0d8947"/><stop offset="1" stop-color="#012e17"/></linearGradient>
+ <linearGradient id="shine"><stop stop-color="#69ed9e" stop-opacity=".8"/><stop offset=".4" stop-color="#3fc27a" stop-opacity=".3"/><stop offset="1" stop-color="#087b3e" stop-opacity="0"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<g filter="url(#shadow)"><g transform="translate(205 550) rotate(-31)"><ellipse rx="108" ry="142" fill="none" stroke="url(#ring)" stroke-width="48"/><ellipse rx="108" ry="142" fill="none" stroke="url(#shine)" stroke-width="12" filter="url(#soft)" transform="translate(-8 -6)"/></g><circle cx="947" cy="137" r="100" fill="url(#sphere)"/><circle cx="1268" cy="352" r="135" fill="url(#sphere)"/><g transform="translate(1005 755) rotate(38)"><ellipse rx="130" ry="190" fill="none" stroke="url(#ring)" stroke-width="69"/><ellipse rx="130" ry="190" fill="none" stroke="url(#shine)" stroke-width="18" filter="url(#soft)" transform="translate(-12 -9)"/></g><circle cx="1280" cy="597" r="44" fill="url(#sphere)"/></g>
+</svg>

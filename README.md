@@ -92,6 +92,8 @@ These are historical observations, not package pins or current-version recommend
 
 ## Quick start
 
+Use the [AI onboarding guide](docs/AI-QUICKSTART.md) or open the [static website source](site/) locally. The manual path starts below.
+
 **Start with one CPU-only guest.** Use a fresh or explicitly authorized host, and preserve existing VM definitions, storage and identities.
 
 1. Check hardware virtualization, `/dev/kvm`, system libvirt, UEFI, available memory and disk, and NAT/VPN route overlap. Follow the [host prerequisites](recipes/01-provision.md#host-prerequisites) and [read-only inventory](recipes/00-inspect.md).

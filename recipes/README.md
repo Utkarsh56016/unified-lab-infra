@@ -1,6 +1,6 @@
 # Recipes
 
-Human-reviewed procedures, not a controller. Never run these as a batch. All mutations require fresh admission and explicit approval; the portable adaptations are not live-tested. Use only the section relevant to the goal.
+Human-reviewed procedures, not a controller. Never run these as a batch. All mutations require fresh admission and explicit approval. The CPU-first workflow passed in fresh nested Ubuntu on the reference machine. Other physical hosts and GPU portability remain unverified. Use only the section relevant to the goal.
 
 - [00 Inspect](00-inspect.md) — read-only state, identity and SSH.
 - [01 Provision](01-provision.md) — fresh stations only, one guest at a time.

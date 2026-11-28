@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Build and operate a reproducible Linux virtualization lab, with optional GPU passthrough and AI-guided engineering procedures.">
+<title>Unified Lab — Your hardware. Your lab.</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="prompt.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true"></div>
+<main class="window" id="top">
+  <div class="window-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><span>unified lab / infrastructure</span><span class="window-mark" aria-hidden="true">⌘</span></div>
+  <div class="window-content">
+    <header class="navigation">
+      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><span>Unified Lab</span></a>
+      <nav aria-label="Main navigation"><a href="#about">Overview</a><a href="#configure">Get started</a><a href="#evidence">Evidence</a><a href="https://github.com/Utkarsh56016/unified-lab-infra">GitHub ↗</a></nav>
+    </header>
+    <div class="layout">
+      <section class="intro" id="about">
+        <p class="eyebrow"><span class="signal"></span> ENGINEERING / OPEN SOURCE</p>
+        <h1>Your hardware.<br>Your lab.<br><em>Your experiments.</em></h1>
+        <p class="lead">A reproducible Linux virtualization foundation for systems and GPU infrastructure experiments. Built on proven primitives, not another orchestration layer.</p>
+        <div class="stack">KVM / QEMU <span>·</span> libvirt <span>·</span> QCOW2 <span>·</span> cloud-init <span>·</span> VFIO</div>
+        <div class="actions"><a class="primary" href="#configure">Configure your lab <span>↗</span></a><a class="secondary" href="https://github.com/Utkarsh56016/unified-lab-infra/blob/292382658e0d6b6260af45f9d2c1fe3197c3bcaf/recipes/01-provision.md">Manual setup ↗</a></div>
+        <div class="metrics" id="evidence">
+          <div><strong>03</strong><span>Reference VM profiles</span></div>
+          <div><strong>02</strong><span>Sequential nested guest tests</span></div>
+          <div><strong>02</strong><span>CUDA smoke passes</span></div>
+        </div>
+        <p class="fine">Evidence covers the reference station and same-host nested Ubuntu reproduction. Performance and other hardware remain unverified.</p>
+        <details class="about-more"><summary>How the lab works</summary><p>Authenticate a cloud image, create independent overlays and per-guest NoCloud identities, validate strict SSH, then optionally admit one GPU owner under supervised conditions. Existing labs are inspected and reused, not rebuilt.</p><a href="https://github.com/Utkarsh56016/unified-lab-infra/blob/292382658e0d6b6260af45f9d2c1fe3197c3bcaf/docs/ARCHITECTURE.md">Architecture ↗</a> · <a href="https://github.com/Utkarsh56016/unified-lab-infra/blob/292382658e0d6b6260af45f9d2c1fe3197c3bcaf/validation/CAMPAIGN.md">Campaign evidence ↗</a></details>
+      </section>
+      <section class="config" id="configure" aria-labelledby="config-title">
+        <div class="config-heading"><div><p class="eyebrow">01 / AI ONBOARDING</p><h2 id="config-title">Configure your lab</h2><p>Choose a path. Copy a prompt into your AI.</p></div><span class="local"><span class="signal"></span> LOCAL</span></div>
+        <form id="settings">
+          <label for="goal">Objective</label><select id="goal" name="goal"><option>Build a new lab</option><option>Operate an existing lab</option><option>Diagnose an existing lab</option><option>Prepare an infrastructure experiment</option></select>
+          <div class="field-pair"><div><label for="os">Host OS</label><select id="os" name="os"><option>Detect my host OS</option><option>Arch Linux / Archcraft</option><option>Ubuntu</option><option>Debian</option><option>Fedora</option><option>Other Linux</option></select></div><div><label for="hardware">Hardware mode</label><select id="hardware" name="hardware"><option value="CPU first, optional GPU later">CPU first / GPU later</option><option>CPU only</option><option value="Evaluate GPU passthrough feasibility">GPU feasibility only</option></select></div></div>
+          <div class="field-pair"><div><label for="execution">Execution mode</label><select id="execution" name="execution"><option value="Human executes reviewed commands">Manual commands</option><option value="AI with authorized terminal access; approval per mutation">AI + terminal</option></select></div><div><label for="depth">Guidance depth</label><select id="depth" name="depth"><option value="Detailed engineering explanations">Detailed</option><option value="Concise commands and verification">Concise</option><option value="Beginner-friendly explanations">Beginner-friendly</option></select></div></div>
+          <div class="prompt-heading"><label for="output">Generated prompt</label><span id="count"></span></div>
+          <textarea id="output" rows="6" readonly spellcheck="false" aria-describedby="privacy"></textarea>
+          <div class="copy-row"><button type="button" id="copy" class="primary copy">Copy AI prompt <span aria-hidden="true">▢</span></button><button type="button" id="download" class="secondary" aria-label="Save prompt as text">Save .txt</button></div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fine privacy" id="privacy">No AI backend, telemetry or host access. Your choices stay in this browser. While the repository is private, give your AI an authorized checkout or the relevant files.</p>
+      </section>
+    </div>
+    <footer><span>Unified Lab <span class="muted">/ MIT · CPU-first · evidence-driven</span></span><div><a href="https://github.com/Utkarsh56016/unified-lab-infra/blob/292382658e0d6b6260af45f9d2c1fe3197c3bcaf/docs/HUMAN-GUIDE.md">Operator guide ↗</a><a href="https://github.com/Utkarsh56016/unified-lab-infra/blob/main/docs/AI-QUICKSTART.md">AI quickstart ↗</a><label class="background-control" for="background">Change background</label><input type="file" id="background" accept="image/*" class="visually-hidden"><button type="button" id="reset-bg" class="plain" hidden>Reset</button></div></footer>
+  </div>
+</main>
+</body>
+</html>
