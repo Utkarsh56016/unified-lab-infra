@@ -6,11 +6,10 @@ from the repository root and open `http://127.0.0.1:8000/`. The site makes
 no background network requests. Documentation links open GitHub and require
 repository access while it is private.
 
-Change the background with the local file control, or replace
-`assets/background.svg` and keep its path in the CSS variable
-`--background-image`. Reset restores the configured default. The temporary
-image stays in browser memory. If clipboard permission is unavailable, use
-the selected text or **Save .txt**.
+The website uses a fixed background configured by the maintainer
+through the CSS variable `--background-image`. Visitors cannot change it
+through the interface. If clipboard permission is unavailable, use the
+selected text or **Save .txt**.
 
 ## Deployment after approval
 

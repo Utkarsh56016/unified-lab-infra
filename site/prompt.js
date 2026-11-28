@@ -28,14 +28,3 @@ document.querySelector('#download').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = url; a.download = 'unified-lab-onboarding.txt'; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000); status.textContent = 'Prompt saved as text.';
 });
-const background = document.querySelector('#background');
-const reset = document.querySelector('#reset-bg');
-let backgroundUrl;
-function resetBackground() { if(backgroundUrl) URL.revokeObjectURL(backgroundUrl); backgroundUrl=undefined; document.documentElement.style.removeProperty('--background-image'); reset.hidden=true; background.value=''; }
-background.addEventListener('change', () => {
-  const file = background.files[0]; if(!file || !file.type.startsWith('image/')) return;
-  if(backgroundUrl) URL.revokeObjectURL(backgroundUrl);
-  backgroundUrl=URL.createObjectURL(file);
-  document.documentElement.style.setProperty('--background-image', `url("${backgroundUrl}")`); reset.hidden=false;
-});
-reset.addEventListener('click', resetBackground);
