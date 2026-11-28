@@ -11,24 +11,24 @@ def main():
         rows = list(csv.DictReader(stream))
     if [r['layer'] for r in rows] != ['L0'] * 3 + ['L1'] * 2:
         raise ValueError('unexpected observation inventory')
-    svg = header(520, 'Available memory',
+    svg = header(402, 'Available memory',
                  'Five observed MemAvailable readings, grouped by separate physical and nested memory pools.',
                  'P3 reproduction · MemAvailable (MiB)')
-    svg.append(text(28, 118, 'L0  /  PHYSICAL HOST', 13, 700, PRIMARY))
-    svg.append(text(28, 316, 'L1  /  NESTED HOST', 13, 700, SECONDARY))
+    svg.append(text(34, 94, 'L0  /  PHYSICAL HOST', 11, 600, PRIMARY))
+    svg.append(text(34, 245, 'L1  /  NESTED HOST', 11, 600, SECONDARY))
     for i, row in enumerate(rows):
-        y = [145, 198, 251, 343, 396][i]
+        y = [115, 155, 195, 266, 306][i]
         value = int(row['available_mib'])
-        svg.append(text(28, y, row['label'], 17, 500))
-        svg.append(text(460, y, row['checkpoint'], 13, 400, MUTED, 'end'))
-        svg.append(text(612, y, f'{value:,}', 19, 700, anchor='end'))
-        svg.extend(bar(28, y+11, value, 12000, 584, 13, 'violet' if row['layer']=='L0' else 'orchid'))
-    svg.append(f'<path d="M28 294 H612" stroke="{GRID}"/>')
+        svg.append(text(34, y, row['label'], 14, 400))
+        svg.append(text(462, y, row['checkpoint'], 11, 400, MUTED, 'end'))
+        svg.append(text(606, y, f'{value:,}', 14, 600, anchor='end'))
+        svg.extend(bar(34, y+8, value, 12000, 572, 9, 'violet' if row['layer']=='L0' else 'orchid'))
+    svg.append(f'<path d="M34 225 H606" stroke="{GRID}"/>')
     for v in [0, 3000, 6000, 9000, 12000]:
-        x = 28 + v/12000*584
-        svg.append(text(x, 452, f'{v:,}', 13, 400, MUTED, 'start' if v==0 else 'end' if v==12000 else 'middle'))
-    svg.append(text(28, 483, 'Separate memory pools · snapshots, not a time series.', 15, 400, MUTED))
-    svg.append(text(28, 502, 'Source: validation/p3-memory.csv', 12, 400, MUTED))
+        x = 34 + v/12000*572
+        svg.append(text(x, 340, f'{v:,}', 11, 400, MUTED, 'start' if v==0 else 'end' if v==12000 else 'middle'))
+    svg.append(text(34, 367, 'Separate memory pools · snapshots, not a time series.', 12, 400, MUTED))
+    svg.append(text(34, 383, 'Source: validation/p3-memory.csv', 10, 400, MUTED))
     finish(svg, ROOT / 'assets/charts/p3-memory.svg')
 
 

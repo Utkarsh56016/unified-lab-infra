@@ -11,23 +11,23 @@ def main():
         samples = list(csv.DictReader(stream))
     if len(samples) != 3:
         raise ValueError('unexpected observation inventory')
-    svg = header(455, 'Reference cooling',
+    svg = header(360, 'Reference cooling',
                  'Three paired fan speed snapshots. Elapsed time between observations is unknown.',
                  'GPU handoff and native return · fan speed (RPM)')
     for i, sample in enumerate(samples):
-        y = 124 + i*91
-        svg.append(text(28, y, sample['phase'], 18, 600))
-        svg.append(text(612, y, sample['receipt'], 13, 500, MUTED, 'end'))
+        y = 94 + i*70
+        svg.append(text(34, y, sample['phase'], 14, 600))
+        svg.append(text(606, y, sample['receipt'], 11, 400, MUTED, 'end'))
         for fan, color, gradient in [(1, PRIMARY, 'violet'), (2, SECONDARY, 'orchid')]:
             v = int(sample[f'fan_{fan}_rpm'])
-            row = y + 12 + (fan-1)*25
-            svg.append(text(28, row+13, f'Fan {fan}', 15, 600, color))
-            svg.extend(bar(100, row, v, 6000, 438, 16, gradient))
-            svg.append(text(612, row+13, f'{v:,}', 17, 700, anchor='end'))
+            row = y + 10 + (fan-1)*19
+            svg.append(text(34, row+9, f'Fan {fan}', 11, 500, color))
+            svg.extend(bar(108, row, v, 6000, 426, 9, gradient))
+            svg.append(text(606, row+9, f'{v:,}', 14, 600, anchor='end'))
     for v in [0, 1500, 3000, 4500, 6000]:
-        svg.append(text(100+v/6000*438, 397, f'{v:,}', 13, 400, MUTED, 'start' if v==0 else 'end' if v==6000 else 'middle'))
-    svg.append(text(28, 426, 'Discrete readings · elapsed time unknown.', 15, 400, MUTED))
-    svg.append(text(28, 444, 'Source: validation/cooling.csv', 12, 400, MUTED))
+        svg.append(text(108+v/6000*426, 296, f'{v:,}', 11, 400, MUTED, 'start' if v==0 else 'end' if v==6000 else 'middle'))
+    svg.append(text(34, 324, 'Discrete readings · elapsed time unknown.', 12, 400, MUTED))
+    svg.append(text(34, 340, 'Source: validation/cooling.csv', 10, 400, MUTED))
     finish(svg, ROOT / 'assets/charts/reference-cooling.svg')
 
 

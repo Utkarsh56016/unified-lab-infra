@@ -10,7 +10,7 @@ PRIMARY = "#7130CF"
 SECONDARY = "#A32ABF"
 
 
-def text(x, y, value, size=17, weight=400, color=INK, anchor="start"):
+def text(x, y, value, size=14, weight=400, color=INK, anchor="start"):
     return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
             f'fill="{color}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
@@ -24,11 +24,11 @@ def header(height, title, description, subtitle):
         '<linearGradient id="violet"><stop stop-color="#5420AF"/><stop offset="1" stop-color="#8B47E8"/></linearGradient>',
         '<linearGradient id="orchid"><stop stop-color="#8123B6"/><stop offset="1" stop-color="#C64ED7"/></linearGradient>',
         '</defs>',
-        f'<rect x="1" y="1" width="638" height="{height-2}" rx="20" fill="#FCFAFF" stroke="{GRID}" stroke-width="2"/>',
-        '<g font-family="system-ui, sans-serif">',
-        text(28, 30, "UNIFIED LAB  /  VALIDATION", 12, 700, PRIMARY),
-        text(28, 62, title, 26, 700),
-        text(28, 86, subtitle, 16, 400, MUTED),
+        f'<rect x="1" y="1" width="638" height="{height-2}" rx="16" fill="#FCFAFF" stroke="{GRID}" stroke-width="1.5"/>',
+        '<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">',
+        text(34, 26, "UNIFIED LAB  /  VALIDATION", 10, 600, PRIMARY),
+        text(34, 49, title, 20, 600),
+        text(34, 68, subtitle, 13, 400, MUTED),
     ]
 
 

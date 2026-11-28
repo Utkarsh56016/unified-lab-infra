@@ -1,51 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 455" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
 <title id="title">Reference cooling</title>
 <desc id="desc">Three paired fan speed snapshots. Elapsed time between observations is unknown.</desc>
 <defs>
 <linearGradient id="violet"><stop stop-color="#5420AF"/><stop offset="1" stop-color="#8B47E8"/></linearGradient>
 <linearGradient id="orchid"><stop stop-color="#8123B6"/><stop offset="1" stop-color="#C64ED7"/></linearGradient>
 </defs>
-<rect x="1" y="1" width="638" height="453" rx="20" fill="#FCFAFF" stroke="#E3D8F4" stroke-width="2"/>
-<g font-family="system-ui, sans-serif">
-<text x="28" y="30" font-size="12" font-weight="700" fill="#7130CF" text-anchor="start">UNIFIED LAB  /  VALIDATION</text>
-<text x="28" y="62" font-size="26" font-weight="700" fill="#25143D" text-anchor="start">Reference cooling</text>
-<text x="28" y="86" font-size="16" font-weight="400" fill="#66547D" text-anchor="start">GPU handoff and native return · fan speed (RPM)</text>
-<text x="28" y="124" font-size="18" font-weight="600" fill="#25143D" text-anchor="start">Last pre-handoff</text>
-<text x="612" y="124" font-size="13" font-weight="500" fill="#66547D" text-anchor="end">C10-D</text>
-<text x="28" y="149" font-size="15" font-weight="600" fill="#7130CF" text-anchor="start">Fan 1</text>
-<rect x="100" y="136" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="136" width="396.463" height="16" rx="8.0" fill="url(#violet)"/>
-<text x="612" y="149" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">5,431</text>
-<text x="28" y="174" font-size="15" font-weight="600" fill="#A32ABF" text-anchor="start">Fan 2</text>
-<rect x="100" y="161" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="161" width="393.47" height="16" rx="8.0" fill="url(#orchid)"/>
-<text x="612" y="174" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">5,390</text>
-<text x="28" y="215" font-size="18" font-weight="600" fill="#25143D" text-anchor="start">Settled native return</text>
-<text x="612" y="215" font-size="13" font-weight="500" fill="#66547D" text-anchor="end">C10-D</text>
-<text x="28" y="240" font-size="15" font-weight="600" fill="#7130CF" text-anchor="start">Fan 1</text>
-<rect x="100" y="227" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="227" width="140.744" height="16" rx="8.0" fill="url(#violet)"/>
-<text x="612" y="240" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">1,928</text>
-<text x="28" y="265" font-size="15" font-weight="600" fill="#A32ABF" text-anchor="start">Fan 2</text>
-<rect x="100" y="252" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="252" width="146.0" height="16" rx="8.0" fill="url(#orchid)"/>
-<text x="612" y="265" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">2,000</text>
-<text x="28" y="306" font-size="18" font-weight="600" fill="#25143D" text-anchor="start">Final parked audit</text>
-<text x="612" y="306" font-size="13" font-weight="500" fill="#66547D" text-anchor="end">C11</text>
-<text x="28" y="331" font-size="15" font-weight="600" fill="#7130CF" text-anchor="start">Fan 1</text>
-<rect x="100" y="318" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="318" width="78.11" height="16" rx="8.0" fill="url(#violet)"/>
-<text x="612" y="331" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">1,070</text>
-<text x="28" y="356" font-size="15" font-weight="600" fill="#A32ABF" text-anchor="start">Fan 2</text>
-<rect x="100" y="343" width="438" height="16" rx="8.0" fill="#F0E8FB"/>
-<rect x="100" y="343" width="77.234" height="16" rx="8.0" fill="url(#orchid)"/>
-<text x="612" y="356" font-size="17" font-weight="700" fill="#25143D" text-anchor="end">1,058</text>
-<text x="100.0" y="397" font-size="13" font-weight="400" fill="#66547D" text-anchor="start">0</text>
-<text x="209.5" y="397" font-size="13" font-weight="400" fill="#66547D" text-anchor="middle">1,500</text>
-<text x="319.0" y="397" font-size="13" font-weight="400" fill="#66547D" text-anchor="middle">3,000</text>
-<text x="428.5" y="397" font-size="13" font-weight="400" fill="#66547D" text-anchor="middle">4,500</text>
-<text x="538.0" y="397" font-size="13" font-weight="400" fill="#66547D" text-anchor="end">6,000</text>
-<text x="28" y="426" font-size="15" font-weight="400" fill="#66547D" text-anchor="start">Discrete readings · elapsed time unknown.</text>
-<text x="28" y="444" font-size="12" font-weight="400" fill="#66547D" text-anchor="start">Source: validation/cooling.csv</text>
+<rect x="1" y="1" width="638" height="358" rx="16" fill="#FCFAFF" stroke="#E3D8F4" stroke-width="1.5"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="34" y="26" font-size="10" font-weight="600" fill="#7130CF" text-anchor="start">UNIFIED LAB  /  VALIDATION</text>
+<text x="34" y="49" font-size="20" font-weight="600" fill="#25143D" text-anchor="start">Reference cooling</text>
+<text x="34" y="68" font-size="13" font-weight="400" fill="#66547D" text-anchor="start">GPU handoff and native return · fan speed (RPM)</text>
+<text x="34" y="94" font-size="14" font-weight="600" fill="#25143D" text-anchor="start">Last pre-handoff</text>
+<text x="606" y="94" font-size="11" font-weight="400" fill="#66547D" text-anchor="end">C10-D</text>
+<text x="34" y="113" font-size="11" font-weight="500" fill="#7130CF" text-anchor="start">Fan 1</text>
+<rect x="108" y="104" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="104" width="385.601" height="9" rx="4.5" fill="url(#violet)"/>
+<text x="606" y="113" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">5,431</text>
+<text x="34" y="132" font-size="11" font-weight="500" fill="#A32ABF" text-anchor="start">Fan 2</text>
+<rect x="108" y="123" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="123" width="382.69" height="9" rx="4.5" fill="url(#orchid)"/>
+<text x="606" y="132" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">5,390</text>
+<text x="34" y="164" font-size="14" font-weight="600" fill="#25143D" text-anchor="start">Settled native return</text>
+<text x="606" y="164" font-size="11" font-weight="400" fill="#66547D" text-anchor="end">C10-D</text>
+<text x="34" y="183" font-size="11" font-weight="500" fill="#7130CF" text-anchor="start">Fan 1</text>
+<rect x="108" y="174" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="174" width="136.888" height="9" rx="4.5" fill="url(#violet)"/>
+<text x="606" y="183" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">1,928</text>
+<text x="34" y="202" font-size="11" font-weight="500" fill="#A32ABF" text-anchor="start">Fan 2</text>
+<rect x="108" y="193" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="193" width="142.0" height="9" rx="4.5" fill="url(#orchid)"/>
+<text x="606" y="202" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">2,000</text>
+<text x="34" y="234" font-size="14" font-weight="600" fill="#25143D" text-anchor="start">Final parked audit</text>
+<text x="606" y="234" font-size="11" font-weight="400" fill="#66547D" text-anchor="end">C11</text>
+<text x="34" y="253" font-size="11" font-weight="500" fill="#7130CF" text-anchor="start">Fan 1</text>
+<rect x="108" y="244" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="244" width="75.97" height="9" rx="4.5" fill="url(#violet)"/>
+<text x="606" y="253" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">1,070</text>
+<text x="34" y="272" font-size="11" font-weight="500" fill="#A32ABF" text-anchor="start">Fan 2</text>
+<rect x="108" y="263" width="426" height="9" rx="4.5" fill="#F0E8FB"/>
+<rect x="108" y="263" width="75.118" height="9" rx="4.5" fill="url(#orchid)"/>
+<text x="606" y="272" font-size="14" font-weight="600" fill="#25143D" text-anchor="end">1,058</text>
+<text x="108.0" y="296" font-size="11" font-weight="400" fill="#66547D" text-anchor="start">0</text>
+<text x="214.5" y="296" font-size="11" font-weight="400" fill="#66547D" text-anchor="middle">1,500</text>
+<text x="321.0" y="296" font-size="11" font-weight="400" fill="#66547D" text-anchor="middle">3,000</text>
+<text x="427.5" y="296" font-size="11" font-weight="400" fill="#66547D" text-anchor="middle">4,500</text>
+<text x="534.0" y="296" font-size="11" font-weight="400" fill="#66547D" text-anchor="end">6,000</text>
+<text x="34" y="324" font-size="12" font-weight="400" fill="#66547D" text-anchor="start">Discrete readings · elapsed time unknown.</text>
+<text x="34" y="340" font-size="10" font-weight="400" fill="#66547D" text-anchor="start">Source: validation/cooling.csv</text>
 </g>
 </svg>

@@ -1,8 +1,9 @@
 # Visual conventions
 
 The [project logo](../assets/brand/unified-lab.png) uses the owner-supplied
-purple dual-GPU illustration. The square canvas is cropped from the supplied
-artwork without stretching or redrawing. The illustration is branding, not
+purple dual-GPU illustration. The supplied illustration is rigidly rotated 17 degrees clockwise to align
+the GPU cards horizontally, then framed in an upright 1024 × 1024 white
+square. No elements are redrawn or stretched. The illustration is branding, not
 a depiction of two physical GPUs in the reference station. The project name
 remains real text in the README.
 
@@ -11,7 +12,8 @@ series. The presentation is an original SVG implementation inspired by
 [Nivaaz Sehmbhi's Modern Purple Graph Design with Design System](https://www.figma.com/community/file/1428370901779055606/modern-purple-graph-design-with-design-system)
 (CC BY 4.0). No Figma template assets are imported. Shared tokens live in
 `validation/chart_theme.py`. A fixed light card keeps labels legible in both
-GitHub themes. Data labels and grouping convey meaning independently of color.
+GitHub themes. Data labels and grouping convey meaning independently of color. Compact
+GitHub-style typography, inset content and slim bars reduce visual weight.
 
 Architecture diagrams retain GitHub's native Mermaid theme. Solid connectors
 show flow, ownership transitions or a labelled dependency; dashed connectors
