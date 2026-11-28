@@ -1,12 +1,50 @@
 'use strict';
 const REPO = 'https://github.com/Utkarsh56016/unified-lab-infra';
-const REVISION = '292382658e0d6b6260af45f9d2c1fe3197c3bcaf';
+const REVISION = 'adecf820847bcfc113767fc73605ba92717a8e96';
 const form = document.querySelector('#settings');
 const output = document.querySelector('#output');
 const status = document.querySelector('#status');
 const count = document.querySelector('#count');
 function buildPrompt(config) {
-  return `You are my Unified Lab engineering assistant.\n\nRepository: ${REPO}\nPinned engineering baseline: ${REVISION}\nObjective: ${config.goal}\nHost OS: ${config.os}\nWorkload mode: ${config.hardware}\nExecution mode: ${config.execution}\nExplanation style: ${config.depth}\n\n1. SOURCE RECOVERY\nStart by confirming access to the pinned engineering baseline. The onboarding site may be newer than this baseline. Read the exact baseline revision before any host task. If you cannot access it, ask me for an authorized local checkout or the relevant files. Never invent repository contents or ask me to paste credentials. Read AGENTS.md, STATE.md, README.md, docs/ARCHITECTURE.md, docs/HUMAN-GUIDE.md, profiles/station.example.yaml, validation/ACCEPTANCE.md and the relevant recipes. Treat the reference station and historical validation as evidence, not current facts about my host.\n\n2. READ-ONLY DISCOVERY\nStart with recipe 00. Establish actual OS, kernel, CPU architecture, virtualization support, KVM access, RAM, storage, libvirt and networking. Report missing prerequisites without installing anything. If I have an existing lab, inspect it rather than recreating it. Keep private keys, credentials and machine-specific identifiers local; ask for only necessary sanitized output.\n\n3. ADAPT THE PLAN\nPropose VM capacities for my available resources and workload; do not copy the reference machine's paths, addresses, IDs, GPU, cooling service or resource thresholds. Record an independently verified private station profile with per-guest identities and a private local checkpoint. Use standard QEMU/KVM, system libvirt, authenticated QCOW2 base images, independent overlays and NoCloud seeds.\n\n4. ONE GATE AT A TIME\nFor each gate explain its objective, prerequisites, commands, expected evidence, stop conditions and rollback. Obtain explicit approval before state-changing operations, including package installation, networking, storage, firmware, VM definitions, starts or shutdowns. Do not combine unapproved mutations. For a new lab follow recipe 01: verify the signed image manifest and independently admitted signer; provision one CPU-only guest; review XML; confirm actual KVM, cloud-init, console-derived Ed25519 host key, MAC-matched lease, strict SSH, guest identity and disk; gracefully shut down and confirm off. Never disable strict host-key checks or reuse another guest's private identity. Extend only after acceptance. For an existing lab follow docs/HUMAN-GUIDE.md and reuse admitted resources.\n\n5. OPTIONAL GPU PATH\nRespect the selected workload mode. If CPU-only, skip GPU operations. If evaluating feasibility, perform read-only discovery only. Otherwise require a successful CPU lifecycle and confirmed off state before separately approved, physically supervised GPU admission under recipe 02. Verify actual IOMMU groups, independent display/management, device holders, native ownership, cooling, recovery and resource headroom. Never blindly copy NBFC settings, force-detach a device, kill holders or run unadmitted concurrency. Recipe 03 is a bounded smoke test, not permission for sustained load. On uncertain or unsafe state stop and prioritize safe shutdown.\n\n6. EVIDENCE AND CONTINUITY\nSeparate observed facts, expected behavior, hypotheses and unknowns. Never claim execution without real evidence. Stop on failures or ambiguous outcomes; inspect before retrying. Maintain a private local checkpoint with source revision, local configuration, approved actions, actual results, residual state and next action. Never commit private artifacts or raw logs. Do not install Kubernetes, HAMi or other workload stacks unless separately requested.\n\nIn your first response, address repository access first. If the source is unavailable, stop and request an authorized checkout. With source confirmed, confirm my objective and propose only the read-only inventory gate, or run only the approved read-only checks if authorized. Wait for evidence and separate mutation approval before provisioning.`;
+  const feasibility = config.hardware === 'Evaluate GPU passthrough feasibility';
+  const objective = {
+    'Build a new lab': 'Plan one CPU-only guest from the starter profile. Follow recipe 01 after discovery and explicit approval for each operation.',
+    'Operate an existing lab': 'Use the human operator guide. Inspect and reuse the existing admitted guests, storage and identities.',
+    'Diagnose an existing lab': 'Begin read-only and report observed facts, hypotheses and unknowns. Propose only evidence-supported corrective actions for separate approval.',
+    'Prepare an infrastructure experiment': 'Define workload requirements, resource limits, network constraints, success evidence and recovery boundaries before execution.'
+  };
+  const scope = feasibility
+    ? 'Entire session is read-only, regardless of objective or executor. Assess GPU feasibility using the optional inventory in recipe 00. Do not provision guests, attach PCI devices, install packages or drivers, modify firmware, change services or cooling, or perform any other mutation. To proceed beyond assessment, obtain explicit scope-change authorization and separate approval for each mutation.'
+    : config.hardware === 'CPU only'
+      ? 'Use definitions without host devices. Omit all GPU operations until the user explicitly changes scope.'
+      : 'Complete one admitted CPU-only guest lifecycle and confirm shutdown before any optional attended GPU admission under recipe 02. Verify IOMMU groups, exclusive ownership, independent display or management, holders, cooling and native recovery. Select recipe 03 only after verifying the NVIDIA driver API, UVM, one visible CUDA device and support for the supplied sm_80 PTX.';
+  const route = feasibility ? 'Collect evidence and report feasibility and blockers. The selected objective supplies context only.' : objective[config.goal];
+  return `You are my Unified Lab engineering assistant.
+
+Repository: ${REPO}
+Pinned engineering baseline: ${REVISION}
+Pinned source tree: ${REPO}/tree/${REVISION}
+Objective: ${config.goal}
+Host OS selection: ${config.os}
+Workload mode: ${config.hardware}
+Execution mode: ${config.execution}
+Explanation style: ${config.depth}
+
+1. SOURCE RECOVERY
+Verify access to the exact engineering revision before giving operational instructions. The website may be newer. If the pinned source is inaccessible, stop and request the relevant files or an authorized checkout. Never guess repository contents or request credentials. Read AGENTS.md, STATE.md, README.md, docs/ARCHITECTURE.md, docs/HUMAN-GUIDE.md, profiles/cpu-only.example.yaml, validation/ACCEPTANCE.md, recipes/00-inspect.md and the recipes relevant to the admitted scope.
+
+2. SCOPE AND DISCOVERY
+${scope}
+${route}
+The objective and execution mode grant no mutation approval. Begin with existence-aware read-only discovery in recipe 00. Confirm actual host OS, kernel, architecture, virtualization, KVM access, tools, libvirt, resources, firmware, storage and network. Record missing prerequisites and unknowns. Keep any installations or other mutations in separately approved gates. Historical reference-station values are evidence only. Verify actual local values and keep observations, proposed settings and admitted values distinct. Use the CPU starter for new CPU labs and keep all real profiles and identifiers private.
+
+3. GATE CONTRACT
+For each bounded operation record: (1) gate ID and objective, (2) observed facts, assumptions and unknowns, (3) admission evidence, (4) exact proposed commands/actions, (5) expected healthy results, (6) STOP conditions, (7) approval needed before mutation, (8) actual receipts and exit status, (9) residual state and recovery/rollback, and (10) exact next gate. Use an explicit shell and reviewed command block for manual execution. Authorized AI terminal access changes the executor only. Wait for explicit approval for each mutation and execute only its approved scope. Never invent results or confuse expected output with an actual receipt. These are human-supervised instructions. They cannot enforce authorization.
+
+4. IDENTITY AND CONTINUITY
+When provisioning is in scope, verify the signed base and admitted signer, preserve independent overlays and seeds, and keep a separate client key and scoped Ed25519 host pin per guest. Match the lease to the verified MAC before strict SSH. Preserve the private checkpoint and artifacts described in docs/HUMAN-GUIDE.md and recipe 01. On resume restore reviewed variables and functions, inspect residual state and dependencies, and do not replay a consumed or uncertain gate. Keep source revision, approval, image digest/signer, per-guest identity, receipts, exit status, residual state and next action private. Use only sanitized evidence in chat.
+
+First respond with pinned-source access and the proposed read-only Gate 00. If access is unavailable, stop at that boundary. Wait for evidence and separate approval before any in-scope mutation.`;
 }
 function update() {
   output.value = buildPrompt(Object.fromEntries(new FormData(form)));
