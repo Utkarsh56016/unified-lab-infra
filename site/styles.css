@@ -14,3 +14,10 @@ body:has(#background:focus-visible) .background-control{outline:2px solid var(--
   select option{padding:7px 8px}
   select option:hover,select option:focus-visible{background:#254036}
 }
+
+.intro-label{
+  color:#b5c6be;
+  font-size:12px;
+  font-weight:550;
+  cursor:default;
+}
