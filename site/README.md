@@ -27,3 +27,20 @@ requirements. Verify eligibility and published access before enabling it.
 For local review, the loopback preview requires no plan or hosting setting.
 
 [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## GitHub Pages workflow
+
+The manual workflow is `.github/workflows/pages.yml`.
+
+After publication approval, configure Pages to use GitHub Actions.
+Run the workflow from main with the exact approved release commit SHA.
+
+Deployment is restricted to the intended public repository, main
+branch and approved revision. Only the active website HTML, CSS,
+JavaScript and selected background are included in the artifact.
+
+Expected website:
+https://utkarsh56016.github.io/unified-lab-infra/
+
+The repository README links to this website, and the generated
+onboarding prompt references the reviewed engineering baseline.

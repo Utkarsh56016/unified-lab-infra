@@ -1,0 +1,69 @@
+name: Deploy Unified Lab website
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Exact approved release commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'Utkarsh56016/unified-lab-infra' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      github.sha == inputs.release_sha
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout approved release
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static website
+        run: |
+          set -euo pipefail
+
+          DEST="$RUNNER_TEMP/unified-lab-pages"
+
+          mkdir -p "$DEST/assets"
+
+          cp site/index.html \
+             site/styles.css \
+             site/prompt.js \
+             "$DEST/"
+
+          cp site/assets/selected-background.jpg \
+             "$DEST/assets/"
+
+          test -s "$DEST/index.html"
+          test -s "$DEST/assets/selected-background.jpg"
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/unified-lab-pages
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

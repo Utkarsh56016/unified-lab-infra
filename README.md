@@ -7,6 +7,7 @@
 <p align="center"><strong>Reproducible Linux virtualization for systems and GPU infrastructure experiments.</strong></p>
 <p align="center">KVM / QEMU · libvirt · QCOW2 · cloud-init · VFIO</p>
 <p align="center">
+  <a href="https://utkarsh56016.github.io/unified-lab-infra/">AI Onboarding Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#validation">Validation</a> ·
