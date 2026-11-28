@@ -4,6 +4,8 @@ Use a fresh Linux x86-64 KVM host or an authorized new lab namespace. For existi
 
 ## Host prerequisites
 
+Complete [read-only discovery](00-inspect.md) first. Start with the [CPU-only profile](../profiles/cpu-only.example.yaml) and obtain separate approval for packages, services and network changes. The example XML assumes the network named `default`; verify it or review the exact XML preview command with the independently admitted network name before executing it.
+
 Enable AMD-V or Intel VT-x in firmware. Install QEMU/KVM, system libvirt with its QEMU driver and NAT/DHCP support, OVMF, virt-install, Python 3.11+, GnuPG, curl, xorriso and OpenSSH client. For example, the Ubuntu host package set is:
 
 ```bash
@@ -15,6 +17,32 @@ sudo apt install qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-client
 Use the distro's libvirt service/socket setup and authorized operator account. System libvirt permissions provide substantial host access. Confirm `virt-host-validate qemu`, access to `/dev/kvm`, `virsh -c qemu:///system list --all`, UEFI capabilities, and `virsh -c qemu:///system net-info default`. IOMMU is needed for PCI passthrough. An IOMMU warning alone does not block a CPU-only VM. If the packaged default NAT is defined but inactive, inspect its subnet and routing first, then use `virsh -c qemu:///system net-start default` after approval. If undefined, follow your distro's libvirt network setup. Check host/VPN route overlap and read [the inventory procedure](00-inspect.md) before allocating storage.
 
 Run each block in the same Bash session from the repository root. Continue only after that block exits successfully and you confirm its expected result. Use an authorized libvirt operator, sudo for the marked storage and preview operations, and GNU coreutils. Keep all generated artifacts in private staging and the lab's dedicated libvirt image directories.
+
+## Session state and resume
+
+Record the [private gate checkpoint](../docs/HUMAN-GUIDE.md#private-checkpoint-and-resume)
+before leaving the Bash session. Values in the example blocks are proposals
+until admitted. Run only one reviewed gate at a time, even where a recipe
+section shows several actions. Preserve the original staging directory and
+verification receipt through the lifecycle.
+
+| Stage | Values and functions required |
+|---|---|
+| Download | Review `RELEASE_URL`, `SIGNING_KEY`, `FINGERPRINT` and `IMAGE`. Create `STAGE` only for a fresh attempt. |
+| Base install | Existing `STAGE`, `IMAGE`, admitted `LAB_ROOT` and `BASE`, and the exact `verify_base_digest` function definition. |
+| Guest files | Same base state plus `NEW_VM`, `RAM_MIB`, `VCPU`, `DISK_SIZE`, `CLIENT_KEY`, `GUEST_DIR`, `NEW_OVERLAY`, `NEW_SEED`, `NEW_XML`, and `require_unused_name`. |
+| Preview, define and boot | Reuse the same reviewed names, paths and functions. Verify preview XML and current domain state before each separate operation. |
+| SSH and shutdown | Console-derived `CONSOLE_HOST_KEY`, `KNOWN_HOSTS`, `CLIENT_KEY`, `VERIFIED_LEASE_IP`, `VERIFIED_LOOKUP`, `GUEST_USER` and verified `NEW_VM`. |
+
+In a new Bash session manually re-enter the reviewed assignments and copy
+just the required function definitions from the pinned recipe. Do not source
+the profile or rerun whole blocks to recover variables. Treat local paths,
+leases, identities, trust files and receipts as private. Before continuing,
+recheck stage ownership/non-symlink paths, the image receipt and digest,
+existing artifacts, exact inactive XML, domain state and backing dependencies
+where safe. If a gate started or might have changed state, its approval is
+consumed. Inspect residual state and review the smallest recovery action.
+Create fresh staging only for a separately admitted fresh attempt.
 
 ## 1. Download and authenticate the base
 
@@ -39,7 +67,7 @@ IMAGE=ubuntu-24.04-server-cloudimg-amd64.img
 )
 ```
 
-Expect SHA256 and virtual size. A signature, checksum or format failure blocks staging. Work in the private staging directory to keep files stable during verification. Record release, signer, digest and virtual size locally. The reference release and digest are in the [example profile](../profiles/station.example.yaml).
+Expect SHA256 and virtual size. A signature, checksum or format failure blocks staging. Work in the private staging directory to keep files stable during verification. Record release, signer, digest and virtual size locally. The reference release and digest are in the [historical station profile](../profiles/station.example.yaml).
 
 ## 2. Prepare independent files
 

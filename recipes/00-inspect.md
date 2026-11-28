@@ -2,26 +2,79 @@
 
 ## CPU-only inventory
 
-Use system libvirt, QEMU image tools, Bash, GNU coreutils, procps and iproute2. Run commands individually on the intended host. These print local sensitive identifiers; do not commit raw output. Tool errors, unexpected state or missing data are STOP/UNKNOWN, not permission to fix automatically.
+### Gate 00A — host and available tools
+
+Run these read-only queries individually as the intended operator. Keep raw
+output local. Missing commands or files mean missing prerequisites or unknown
+state. Record the failure and continue only with independent checks.
 
 ```bash
-uname -r
-cat /proc/sys/kernel/random/boot_id
-virsh -c qemu:///system list --all
-virsh -c qemu:///system net-info default
-virsh -c qemu:///system net-dhcp-leases default
-free -m
-cat /proc/pressure/memory
-df -hT
-ip -4 rule show
-ip -4 route show table all
+uname -srm
+if [ -r /etc/os-release ]; then cat /etc/os-release; fi
+for tool in lscpu virsh virt-host-validate virt-install qemu-system-x86_64 qemu-img python3 gpg curl xorriso ssh ssh-keygen free df findmnt ip; do
+  command -v "$tool" || printf 'MISSING %s\n' "$tool"
+done
+if command -v lscpu >/dev/null; then lscpu; fi
+if [ -r /proc/cpuinfo ]; then grep -m1 -E '^flags[[:space:]]*:.*[[:space:]](vmx|svm)([[:space:]]|$)' /proc/cpuinfo; fi
+if [ -c /dev/kvm ]; then
+  ls -l /dev/kvm
+  if [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
+    printf 'KVM node permits read and write for this operator\n'
+  else
+    printf 'KVM node access missing for this operator\n'
+  fi
+else
+  printf 'KVM character device unavailable\n'
+fi
+if command -v free >/dev/null; then free -m; fi
+if [ -r /proc/swaps ]; then cat /proc/swaps; fi
+if [ -r /proc/pressure/memory ]; then cat /proc/pressure/memory; fi
+if command -v df >/dev/null; then df -hT; fi
+if command -v ip >/dev/null; then
+  ip -br address
+  ip -4 rule show
+  ip -4 route show table all
+  ip -6 route show table all
+fi
 ```
 
-For each exact domain, inspect `virsh -c qemu:///system dumpxml --inactive DOMAIN`, dominfo, and the specific overlay with `qemu-img info --backing-chain --output=json OVERLAY` **only while off and no writer exists**. Inspect base ownership, mode, controlled parents and SHA256; verify distinct overlay/seed/NVRAM files and exact backing chain. No repair, write or snapshot commands. Verify no VM autostart and actual default network.
+Use the filesystem containing the proposed storage path or its existing parent.
+CPU flags and file permissions alone cannot establish successful KVM execution.
+The demonstrated path uses Linux x86-64, system QEMU/KVM and x86-64 UEFI
+guests. Nested hosts require explicitly exposed KVM. Other architectures,
+non-Linux hosts, restricted containers and other firmware or virtualization
+stacks require separate adaptation and evidence. The Ubuntu package example
+does not establish package compatibility across distributions.
+
+### Gate 00B — libvirt and existing resources
+
+Only if the client exists, check read-only access to the system URI. If the
+connection fails, record the error. Keep service, permission and installation
+changes for a separate approval. If it succeeds, use:
+
+```bash
+virsh --readonly -c qemu:///system list --all
+virsh --readonly -c qemu:///system net-list --all
+virsh --readonly -c qemu:///system pool-list --all
+virsh --readonly -c qemu:///system domcapabilities --virttype kvm --arch x86_64 --machine q35
+```
+
+Check EFI loader/firmware support in domain capabilities. For the selected
+network reported by inventory, inspect `net-info`, `net-dumpxml` and, when
+active and offering DHCP, `net-dhcp-leases` with the same read-only connection.
+Compare the actual subnet with host and VPN routes. An absent or inactive
+`default` network is a finding. Select or approve a network separately.
+
+For each existing guest inspect its state, inactive XML, disk sources and
+dependencies. Use `qemu-img info --backing-chain --output=json OVERLAY` only
+while the guest is off and the image has no writer. Verify owned paths, base
+digest/permissions, overlay/seed/NVRAM independence and autostart. Record
+unknowns where metadata is unavailable. Route a new lab to the separately
+approved prerequisites in [recipe 01](01-provision.md) after recording discovery.
 
 ## Optional GPU inventory
 
-Use pciutils for `lspci -Dnnk`, psmisc for `fuser`, and the vendor driver tools for an admitted GPU. `sensors` from lm-sensors is optional where supported. On the Victus reference station only, inspect `nvidia-smi`, `nbfc status --json`, service properties and pending jobs. Resolve GPU/HDA driver symlinks and iommu_group/devices from actual PCI BDF; derive DRM and HDA nodes from sysfs. Root fuser -v on each exact character device (rc1 empty output means no reported holders, ambiguous output means stop); nvidia-smi process list alone is insufficient. Inspect service PID maps/fds for NVML and EC. No host nvidia-smi while GPU is detached.
+Only when the chosen scope includes GPU discovery, inspect PCI and IOMMU groups read-only. Missing groups or inaccessible sysfs leave feasibility unknown. Use pciutils for `lspci -Dnnk`, psmisc for `fuser`, and the vendor driver tools for an admitted GPU. `sensors` from lm-sensors is optional where supported. On the Victus reference station only, inspect `nvidia-smi`, `nbfc status --json`, service properties and pending jobs. Resolve GPU/HDA driver symlinks and iommu_group/devices from actual PCI BDF; derive DRM and HDA nodes from sysfs. Root fuser -v on each exact character device (rc1 empty output means no reported holders, ambiguous output means stop); nvidia-smi process list alone is insufficient. Inspect service PID maps/fds for NVML and EC. No host nvidia-smi while GPU is detached.
 
 ## Strict SSH
 

@@ -44,3 +44,61 @@ flowchart TB
 | PCI held before boot | Derive nodes from current PCI/sysfs and inspect exact descriptors. Preserve native state while ownership conflicts remain. |
 | Guest module or NVML mismatch | Check guest PCI enumeration, running ABI, module vermagic and signing, then review guest package selection. CUDA stays on hold. |
 | Shutdown exceeds the expected window | Inspect libvirt state, both PCI drivers and cooling. A shutdown request alone proves neither power-off nor native recovery. |
+
+## Gate contract
+
+Keep each gate limited to one reviewed operation. Record:
+
+1. Gate ID and objective.
+2. Observed facts, assumptions and unknowns.
+3. Required admission evidence.
+4. Exact proposed actions or commands.
+5. Expected healthy results.
+6. Explicit STOP conditions.
+7. Approval needed before mutation, including exact scope.
+8. Actual receipt and exit status after execution.
+9. Residual state and recovery or rollback.
+10. Exact next gate.
+
+Manual execution uses an explicitly selected shell and a reviewed command
+block. Terminal-enabled AI executes only within the approved scope.
+Distinguish expected output, actual receipt and unexecuted actions.
+An ambiguous result requires read-only inspection before recovery.
+These instructions guide a human-supervised process. They cannot enforce
+authorization in an AI or terminal.
+
+## Private checkpoint and resume
+
+Keep ordinary local files outside Git or under the ignored `local/` directory.
+Use the [CPU starter](../profiles/cpu-only.example.yaml) for a new CPU lab.
+Record the exact source revision, observed host profile, proposed settings
+and admitted values separately. Keep one client key, scoped known-hosts file,
+lookup alias and console-verified host fingerprint per guest. Record actual
+guest UUID/MAC, owned storage and admitted network locally.
+
+For each gate record the approved operation, image signer and digest where
+applicable, completed gates, actual receipts and exit status, residual state,
+recovery requirements and exact next action. Mark gates as proposed,
+approved but unexecuted, executed, or uncertain. Mark an approval consumed
+once execution begins. Reopen a new terminal or AI session with the pinned
+source and a sanitized checkpoint summary. Recheck actual state before any
+next operation. Preserve the private receipt, staging, keys and pins without
+sharing or committing their contents. See [provisioning resume](../recipes/01-provision.md#session-state-and-resume).
+
+## Objective and hardware scope
+
+| Objective | First step after discovery |
+|---|---|
+| Build | Plan one CPU guest, then admit each provisioning operation separately. |
+| Operate | Inspect and reuse the existing admitted guest, storage and identity. |
+| Diagnose | Form an evidence-based hypothesis. Keep corrective actions separate from diagnosis and seek approval for each mutation. |
+| Prepare an experiment | Define requirements, resource bounds, network constraints, success evidence and recovery before execution. |
+
+GPU feasibility-only applies to the entire selected session, regardless of
+objective or execution mode. Keep it read-only. A later change to provisioning,
+PCI attachment, firmware, drivers, services or cooling needs an explicit
+scope change and separate operation approval. CPU-only omits GPU operations
+and uses a definition without host devices. CPU-first completes one admitted
+CPU guest lifecycle, with shutdown confirmed, before attended admission under
+[recipe 02](../recipes/02-gpu-operation.md). An objective selection grants no
+mutation approval.

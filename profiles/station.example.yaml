@@ -1,3 +1,4 @@
+# Historical reference station. New CPU labs start at cpu-only.example.yaml.
 # Reference only; never source this file as shell code.
 # Save actual values locally outside Git; placeholders are NOT admitted facts.
 host:

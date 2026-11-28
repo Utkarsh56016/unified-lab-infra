@@ -89,7 +89,7 @@ These are configured capacities, not measured utilization. The observed hardware
 | GPU guest | NVIDIA R580 Open `580.178.04`, NVML, CUDA Driver API |
 | Fresh nested host | Ubuntu `24.04.5`, QEMU `8.2.2`, libvirt `10.0.0`, virt-install `4.1.0` |
 
-These are historical observations, not package pins or current-version recommendations. Use [the example station profile](profiles/station.example.yaml) to record actual local capabilities.
+These are historical observations, not package pins or current-version recommendations. Start with the [CPU-only profile](profiles/cpu-only.example.yaml) and record verified local capabilities privately.
 
 ## Quick start
 
@@ -167,7 +167,7 @@ The [campaign report](validation/CAMPAIGN.md) includes the actual stops and veri
 | [Architecture](docs/ARCHITECTURE.md) | Storage, networking, trust, GPU ownership and evidence gates |
 | [Operator guide](docs/HUMAN-GUIDE.md) | Daily use, admission, troubleshooting and recovery |
 | [Recipes](recipes/README.md) | Read-only inspection, CPU provisioning, GPU lifecycle, CUDA smoke test |
-| [Station profile](profiles/station.example.yaml) | Record local hardware and approved settings |
+| [CPU starter](profiles/cpu-only.example.yaml) · [Historical station](profiles/station.example.yaml) | Plan one CPU guest and consult reference evidence |
 | [Validation campaign](validation/CAMPAIGN.md) | Sanitized receipts, failure analysis and reproduction |
 | [Foundation acceptance](validation/ACCEPTANCE.md) | Reference hardware evidence and limitations |
 | [Offline regression](tests/README.md) | Test requirements and coverage |

@@ -1,6 +1,10 @@
-# Planning example only. Copy outside Git and replace placeholders with observed values.
+# Proposed CPU capacities only. Keep observed facts, approved values and unknowns separate.
+# Copy outside Git. Verify each placeholder before admission.
 host:
   libvirt_uri: qemu:///system
+  os: REPLACE_WITH_OBSERVED_OS
+  architecture: REPLACE_WITH_OBSERVED_ARCHITECTURE
+  kernel: REPLACE_WITH_OBSERVED_KERNEL
   lab_root: REPLACE_WITH_APPROVED_LOCAL_PATH
   base_path: REPLACE_WITH_VERIFIED_IMAGE_PATH
   base_sha256: REPLACE_WITH_VERIFIED_DIGEST
@@ -13,6 +17,10 @@ vms:
     disk_gib: 30
     gpu_capable: false
     guest_user: labuser
+    uuid: REPLACE_WITH_OBSERVED_UUID
+    overlay: REPLACE_WITH_VERIFIED_OVERLAY_PATH
+    seed: REPLACE_WITH_VERIFIED_SEED_PATH
+    nvram: REPLACE_WITH_VERIFIED_NVRAM_PATH
     ssh_client_key: REPLACE_WITH_DEDICATED_LOCAL_KEY_PATH
     ssh_known_hosts: REPLACE_WITH_SCOPED_KNOWN_HOSTS_PATH
     ssh_lookup: REPLACE_WITH_VERIFIED_HOST_ALIAS

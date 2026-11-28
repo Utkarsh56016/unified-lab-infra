@@ -10,11 +10,11 @@ No live state is inferred from this record. Do not repeat foundation tests just 
 
 For each subsequent change record date, goal, exact source/profile, observed evidence, operator approval, exit/status, residual state, recovery and next action here or in a private local log. Update this file with sanitized checkpoint facts only.
 
-## P4 private publication candidate
+## Historical P4 release review
 
 [P3 reproduced the CPU workflow](validation/FRESH-HOST.md) with the runtime files in the [SHA-256 manifest](validation/runtime.sha256). Both nested guests and the outer VM
 are parked. The disposable environment is retained privately. The final
 scoped original lab audit passed. The [campaign report](validation/CAMPAIGN.md)
 records the checks and limits.
 
-See the [release review](validation/RELEASE-REVIEW.md) for QA and the publication gates.
+Unified Lab is released publicly. See the [release review](validation/RELEASE-REVIEW.md) for historical QA and scope. New users begin with [read-only discovery](recipes/00-inspect.md) and a private local checkpoint.
