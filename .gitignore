@@ -1,0 +1,20 @@
+# Local state and sensitive material
+/local/
+/profiles/*.local.*
+/logs/
+/evidence/raw/
+*.qcow2
+*.img
+*.iso
+*.fd
+*.pem
+*.key
+*.p12
+*.kubeconfig
+.env
+.env.*
+id_rsa*
+id_ed25519*
+known_hosts*
+__pycache__/
+*.pyc

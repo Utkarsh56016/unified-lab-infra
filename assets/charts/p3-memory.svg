@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 271" role="img" aria-labelledby="title desc">
+<title id="title">P3 available memory snapshots</title>
+<desc id="desc">Five labelled Linux MemAvailable readings. L0 and L1 are distinct hosts.</desc>
+<rect width="620" height="271" rx="8" fill="#f8fafc"/>
+<g fill="#263443" font-family="system-ui,sans-serif" font-size="14">
+<text x="20" y="29" font-size="19" font-weight="650">P3 available memory</text>
+<text x="20" y="52">MemAvailable in MiB · snapshots, separate memory pools</text>
+<text x="20" y="88">L0 · L1 running</text>
+<rect x="205" y="75" width="306" height="16" rx="3" fill="#e1e8ed"/>
+<rect x="205" y="75" width="252.76" height="16" rx="3" fill="#47627a"/>
+<text x="527" y="88">9912</text>
+<text x="20" y="121">L0 · After B shutdown</text>
+<rect x="205" y="108" width="306" height="16" rx="3" fill="#e1e8ed"/>
+<rect x="205" y="108" width="171.16" height="16" rx="3" fill="#47627a"/>
+<text x="527" y="121">6712</text>
+<text x="20" y="154">L0 · L1 parked</text>
+<rect x="205" y="141" width="306" height="16" rx="3" fill="#e1e8ed"/>
+<rect x="205" y="141" width="282.36" height="16" rx="3" fill="#47627a"/>
+<text x="527" y="154">11073</text>
+<text x="20" y="199">L1 · Before B shutdown</text>
+<rect x="205" y="186" width="306" height="16" rx="3" fill="#e1e8ed"/>
+<rect x="205" y="186" width="118.37" height="16" rx="3" fill="#23746d"/>
+<text x="527" y="199">4642</text>
+<text x="20" y="232">L1 · After B shutdown</text>
+<rect x="205" y="219" width="306" height="16" rx="3" fill="#e1e8ed"/>
+<rect x="205" y="219" width="137.39" height="16" rx="3" fill="#23746d"/>
+<text x="527" y="232">5388</text>
+<text x="205" y="255" font-size="12">0</text>
+<text x="511" y="255" text-anchor="end" font-size="12">12000 MiB</text>
+</g>
+</svg>

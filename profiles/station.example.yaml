@@ -1,0 +1,55 @@
+# Reference only; never source this file as shell code.
+# Save actual values locally outside Git; placeholders are NOT admitted facts.
+host:
+  libvirt_uri: qemu:///system
+  lab_root: REPLACE_WITH_VERIFIED_ABSOLUTE_PATH
+  kernel: REPLACE_WITH_CURRENT_KERNEL
+  native_nvidia_version: REPLACE_WITH_CURRENT_VERSION
+  gpu_bdf: REPLACE_WITH_CURRENT_BDF
+  hda_bdf: REPLACE_WITH_CURRENT_BDF
+  display_gpu_bdf: REPLACE_WITH_CURRENT_BDF
+  nbfc_service: nbfc_service.service
+  nbfc_model: REPLACE_WITH_VERIFIED_MODEL
+  resolved_nvml_library: REPLACE_WITH_VERIFIED_PATH
+  nvml_sha256: REPLACE_WITH_VERIFIED_DIGEST
+  base_path: REPLACE_WITH_VERIFIED_ABSOLUTE_PATH
+  base_sha256: 04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94
+  base_release: "20261017"
+  network: default
+  network_cidr: 192.168.122.0/24
+  ssh_client_key: REPLACE_WITH_LOCAL_KEY_PATH
+  ssh_known_hosts: REPLACE_WITH_LOCAL_SCOPED_FILE
+  guest_user: REPLACE_WITH_GUEST_USER
+vms:
+  vm-alpha:
+    vcpu: 4
+    ram_mib: 8192
+    disk_gib: 64
+    gpu_capable: true
+    mac: REPLACE_WITH_OBSERVED_MAC
+    ssh_lookup: REPLACE_WITH_VERIFIED_LOOKUP
+    ssh_ed25519_fingerprint: REPLACE_WITH_VERIFIED_PIN
+  vm-beta:
+    vcpu: 2
+    ram_mib: 4096
+    disk_gib: 40
+    gpu_capable: true
+    mac: REPLACE_WITH_OBSERVED_MAC
+    ssh_lookup: REPLACE_WITH_VERIFIED_LOOKUP
+    ssh_ed25519_fingerprint: REPLACE_WITH_VERIFIED_PIN
+  vm-delta:
+    vcpu: 2
+    ram_mib: 2048
+    disk_gib: 30
+    gpu_capable: false
+    mac: REPLACE_WITH_OBSERVED_MAC
+    ssh_lookup: REPLACE_WITH_VERIFIED_LOOKUP
+    ssh_ed25519_fingerprint: REPLACE_WITH_VERIFIED_PIN
+# Historical conservative guards, not vendor safety limits.
+observed_test_guards:
+  cpu_and_amd_temp_c_exclusive_max: 70
+  rtx_temp_c_exclusive_max: 65
+  gpu_precool_min_rpm_both: 3500
+  consecutive_precool_samples: 3
+  alpha_solo_available_ram_mib_min: 10240
+  beta_solo_available_ram_mib_min: 6144

@@ -1,0 +1,6 @@
+layer,checkpoint,label,available_mib
+L0,A3-0-R1,L1 running,9912
+L0,A4-C,After B shutdown,6712
+L0,A5,L1 parked,11073
+L1,A4-C before,Before B shutdown,4642
+L1,A4-C after,After B shutdown,5388

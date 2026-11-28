@@ -1,0 +1,4 @@
+4f4f5dcbdfef5713ab85a1c3e1df6a88f8952650e049f0fce49b11f705beccc5  scripts/build-seed.py
+0f22f76062e737e0429472115ded441290f27700f3e3f926e57f27b43f999501  scripts/verify-image.py
+cd30bbc4409bb7f0b560ae858baefd59d804b97a97b0f40ed91532df8364cbf1  recipes/cuda-smoke.py
+4573ea8a36939b575d58867dea340dd8e6302a1891701a4a9da6266edfa03d44  tests/offline.sh

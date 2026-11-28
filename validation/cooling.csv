@@ -1,0 +1,4 @@
+receipt,phase,fan_1_rpm,fan_2_rpm,cpu_c,igpu_c,rtx_c
+C10-D,Last pre-handoff,5431,5390,,,
+C10-D,Settled native return,1928,2000,51.875,46,46
+C11,Final parked audit,1070,1058,55.5,50,52
