@@ -1,29 +1,30 @@
 # Visual conventions
 
-The Unified Lab mark consists of three guest nodes joined to one U-shaped
-backbone and shared substrate. The editable [SVG logo](../assets/brand/unified-lab.svg)
-uses graphite, slate and muted teal, with a fixed dark tile for contrast in
-both GitHub themes. Keep the mark's aspect ratio and surrounding whitespace;
-use the project name as real text rather than embedding it in the logo.
+The [project logo](../assets/brand/unified-lab.png) uses the owner-supplied
+purple dual-GPU illustration. The square canvas is cropped from the supplied
+artwork without stretching or redrawing. The illustration is branding, not
+a depiction of two physical GPUs in the reference station. The project name
+remains real text in the README.
 
-Diagrams use GitHub's native Mermaid theme so its text, connectors and
-backgrounds can follow the reader's theme. Labels identify actual components
-and decisions. Solid connectors show flow, ownership transitions or an
-explicitly labelled dependency. Dashed connectors denote optional paths or
-supporting relationships.
+The chart theme uses a pale lavender surface, deep plum text and violet/orchid
+series. The presentation is an original SVG implementation inspired by
+[Nivaaz Sehmbhi's Modern Purple Graph Design with Design System](https://www.figma.com/community/file/1428370901779055606/modern-purple-graph-design-with-design-system)
+(CC BY 4.0). No Figma template assets are imported. Shared tokens live in
+`validation/chart_theme.py`. A fixed light card keeps labels legible in both
+GitHub themes. Data labels and grouping convey meaning independently of color.
 
-Charts use a light neutral card with graphite type, slate and muted teal series,
-and labelled units. Series and observations have text labels so color is
-supplementary. A fixed card background keeps labels legible against both page
-themes. Markdown tables provide the underlying comparisons on narrow screens.
+Architecture diagrams retain GitHub's native Mermaid theme. Solid connectors
+show flow, ownership transitions or a labelled dependency; dashed connectors
+mark optional paths or supporting relationships.
 
-| Figure | Editable source | Regeneration |
+| Figure | Source | Regeneration |
 |---|---|---|
-| Project mark | [Logo SVG](../assets/brand/unified-lab.svg) | Edit the SVG geometry |
-| Architecture and flows | README and linked Markdown Mermaid blocks | Edit the fenced source |
+| Project mark | [Square PNG](../assets/brand/unified-lab.png) | Preserve the supplied illustration and square aspect |
+| Architecture and flows | README and linked Mermaid blocks | Edit the fenced source |
 | Reference fan RPM | [Cooling data](../validation/cooling.csv) | `python3 validation/render-cooling.py` |
 | P3 memory observations | [Memory data](../validation/p3-memory.csv) | `python3 validation/render-p3-memory.py` |
 
-Chart values are discrete observations with receipt labels. Configured
-capacities are in tables. Use a zero baseline for bar lengths and annotate
-missing or unmeasured data explicitly.
+Charts use a zero baseline, exact measured values and labelled units. L0 and
+L1 are separate memory pools. Observations are discrete snapshots, not
+continuous time series. Missing values are not inferred. Markdown evidence
+tables remain available on narrow screens.

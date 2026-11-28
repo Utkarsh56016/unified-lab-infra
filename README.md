@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/unified-lab.svg" alt="Unified Lab logo: three guest nodes on a shared foundation" width="112" height="112">
+  <img src="assets/brand/unified-lab.png" alt="Unified Lab logo: two illustrated purple graphics cards" width="144" height="144">
 </p>
 
 <h1 align="center">Unified Lab</h1>
